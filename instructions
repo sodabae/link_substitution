@@ -1,0 +1,8 @@
+
+To compile and run the tests, use the following commands:
+
+mkdir build
+cd build
+cmake ..
+cmake --build .
+ctest
