@@ -15,20 +15,21 @@ add_library(calculator
 target_include_directories(calculator PUBLIC src)
 
 # ------------------------
-# GoogleTest
+# GoogleTest (vendored)
 # ------------------------
-include(FetchContent)
+# Disable gtest installation and samples
+set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 
-FetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/release-1.14.0.zip
+#add the CMakeLists.txt file associated with where I downloaded/installed googletest
+
+#This will only work if google test is put with in my project directory:
+#  add_subdirectory(/home/user/cpp/google_test/googletest)
+#So use this instead:
+add_subdirectory(
+    /home/user/cpp/google_test/googletest
+    ${CMAKE_BINARY_DIR}/googletest
 )
-
-# Prevent overriding parent project settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-
-FetchContent_MakeAvailable(googletest)
-
 enable_testing()
 
 # ------------------------
@@ -43,6 +44,7 @@ add_executable(calculator_tests
 target_include_directories(calculator_tests PRIVATE src)
 
 target_link_libraries(calculator_tests
+    gtest
     gtest_main
 )
 
