@@ -6,3 +6,12 @@ cd build
 cmake ..
 cmake --build .
 ctest
+
+
+-----for the tests, can also run:
+ctest --verbose
+./calculator_test
+
+
+---- the app can be run using:
+./calculator_app
